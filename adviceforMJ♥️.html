@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message for You</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #fce4ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* Container for everything */
+        .container {
+            text-align: center;
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+        }
+
+        /* Initial Instruction Text */
+        .instruction {
+            color: #d81b60;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Heart Element based on the video snippet */
+        .heart {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            text-align: center;
+            transform: translate(-50%, -50%);
+            transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        top 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        /* Using a pure CSS heart instead of an image link for reliability */
+        .heart-shape {
+            background-color: #e91e63;
+            display: inline-block;
+            height: 50px;
+            position: relative;
+            top: 0;
+            transform: rotate(-45deg);
+            width: 50px;
+            animation-name: beat;
+            animation-duration: 1.2s;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+            animation-play-state: running;
+        }
+
+        .heart-shape:before,
+        .heart-shape:after {
+            content: "";
+            background-color: #e91e63;
+            border-radius: 50%;
+            height: 50px;
+            position: absolute;
+            width: 50px;
+        }
+
+        .heart-shape:before {
+            top: -25px;
+            left: 0;
+        }
+
+        .heart-shape:after {
+            top: 0;
+            left: 25px;
+        }
+
+        /* Heartbeat Keyframes */
+        @keyframes beat {
+            0% { transform: rotate(-45deg) scale(1); }
+            20% { transform: rotate(-45deg) scale(1.1); }
+            40% { transform: rotate(-45deg) scale(1); }
+            60% { transform: rotate(-45deg) scale(1.15); }
+            100% { transform: rotate(-45deg) scale(1); }
+        }
+
+        /* Letter/Message Card Layout */
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f8bbd0;
+            opacity: 0;
+            transform: scale(0.8) translateY(50px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .card h2 {
+            color: #c2185b;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .card p {
+            color: #4f5b66;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .card .signature {
+            text-align: right;
+            font-weight: bold;
+            color: #d81b60;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        /* Active/Opened State triggered by JS */
+        .container.opened .instruction {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .container.opened .heart {
+            top: -10px; /* Moves the heart gracefully to the top of the card */
+            transform: translate(-50%, -50%) scale(0.6);
+        }
+        
+        .container.opened .heart-shape {
+            animation-play-state: paused; /* Stops beating once opened */
+        }
+
+        .container.opened .card {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="messageContainer">
+        <div class="instruction" id="hintText">Click the heart!</div>
+        
+        <div class="heart" onclick="revealMessage()">
+            <div class="heart-shape"></div>
+        </div>
+
+        <div class="card">
+            <h2>Keep your head up</h2>
+            <p>I know things feel incredibly heavy right now, and it's completely valid to feel exhausted or angry when the people who are supposed to support you make everything harder. You can't control how other people act, even family, but their choices and failures do not define your value or your peace.</p>
+            
+            <p>Don't let the weight of choices that aren't yours ruin your day or your future. Take a deep breath, protect your peace of mind, and remember that you have a life, goals, and a future completely separate from this storm. You're doing great just by holding on.</p>
+            
+            <div class="signature">With care, <br>Someone who has your back</div>
+        </div>
+    </div>
+
+    <script>
+        function revealMessage() {
+            const container = document.getElementById('messageContainer');
+            container.classList.add('opened');
+        }
+    </script>
+
+</body>
+</html>
+
